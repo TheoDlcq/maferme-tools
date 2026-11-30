@@ -1,0 +1,51 @@
+sku;nom;categorie;prix;unite;quantite;producteur
+LEG-AIL;Ail – 250g;Légumes;3.80;kg;0.25;DECLERCQ
+LEG-ASP-GROS;Asperges – gros fagot;Légumes;18.50;botte;1;DECLERCQ
+LEG-ASP-PETIT;Asperges – petit fagot;Légumes;10.50;botte;1;DECLERCQ
+LEG-BETTERAVE;Betteraves – 1kg;Légumes;2.80;kg;1;DECLERCQ
+LEG-BUTTERNUT;Courge Butternut 1pc;Légumes;4.80;pièce;1;DECLERCQ
+LEG-ECHALOTE;Echalotes – 250g;Légumes;3.80;kg;0.25;DECLERCQ
+LEG-MACHE;Mâche fraiche – 150g;Légumes;3.20;kg;0.15;DECLERCQ
+LEG-NAVET;Navets – 1kg;Légumes;3.50;kg;1;DECLERCQ
+LEG-OIGNON;Oignons – 1kg;Légumes;2.90;kg;1;DECLERCQ
+LEG-POINTES-ASP;Pointes d’asperge;Légumes;7.50;pièce;1;DECLERCQ
+LEG-RADIS;Radis – 1 botte;Légumes;3.50;botte;1;DECLERCQ
+LEG-RADIS-NOIR;Radis noir;Légumes;2.60;pièce;1;DECLERCQ
+LEG-SUCRINE;Salade sucrine;Légumes;2.50;pièce;1;DECLERCQ
+LEG-SOUPE-TOMATE;Soupe de Tomates – 1L;Légumes;6.50;L;1;DECLERCQ
+PAN-AUTOMNE;Panier d’automne;Paniers;22.00;pièce;1;
+PAN-ETE-GRAND;Grand panier d’été;Paniers;35.00;pièce;1;
+PAN-ETE-PETIT;Petit panier d’été;Paniers;23.50;pièce;1;
+PAN-PRINTEMPS;Panier de Printemps;Paniers;24.50;pièce;1;
+FRU-FRAISE;Fraise sucrée;Fruits;;;;VERGERS-MONT-OR
+FRU-NOIX;Noix – 500g;Fruits;;;;VERGERS-MONT-OR
+FRU-POIRE;Poires;Fruits;;;;VERGERS-MONT-OR
+FRU-POMME-SUCREE;Pomme sucrée;Fruits;;;;VERGERS-MONT-OR
+FRU-POMME-BIO;Pommes Bio;Fruits;;;;VERGERS-MONT-OR
+FRU-COMPOTE;Compote de Pommes bio – 600g;Fruits;4.90;kg;0.6;VERGERS-MONT-OR
+FRU-SOUPE-FRAISE;Soupe de fraises – 25cl;Fruits;4.50;L;0.25;VERGERS-MONT-OR
+BOI-JUS-POMME-POIRE;Jus de Pomme-Poire – 1L;Boissons;4.50;L;1;VERGERS-MONT-OR
+BOI-JUS-POMME-FRAISE;Jus pomme-fraise;Boissons;6.50;pièce;1;VERGERS-MONT-OR
+BOI-CHAMPAGNE;Champagne Historique;Boissons;24.50;pièce;1;MOREAU-PERRIN
+BOI-BIERE;Triplette de bière de Meaux;Boissons;10.50;pièce;1;BRASSERIE-MARNE
+FRO-CROTTIN;Crottin de chèvre 1pc;Fromages;5.50;pièce;1;DENUFBOURG
+FRO-PALET-POIVRON;Petit Palet frais – Poivrons et échalotes;Fromages;4.50;pièce;1;DENUFBOURG
+FRO-PALET-BAIES;Petit Palet frais – 5 baies;Fromages;4.50;pièce;1;DENUFBOURG
+FRO-TOMME;Tomme Ail des Ours – 200g;Fromages;7.00;kg;0.2;DENUFBOURG
+FRO-ROLLOT;Coeur de Rollot;Fromages;7.50;pièce;1;DENUFBOURG
+FRO-PLATEAU;Plateau de Fromage;Fromages;38.50;pièce;1;DENUFBOURG
+LAI-LAIT;Lait cru – 1L;Produits laitiers;2.40;L;1;GRANDES-PATURES
+LAI-CREME;Crème fraiche – 25cl;Produits laitiers;3.50;L;0.25;GRANDES-PATURES
+LAI-FROMAGE-BLANC;Fromage blanc – 500g;Produits laitiers;2.90;kg;0.5;GRANDES-PATURES
+LAI-FAISSELLE;Faisselle – 500g;Produits laitiers;3.40;kg;0.5;GRANDES-PATURES
+LAI-YAOURTS;Yaourts 4 fruits;Produits laitiers;3.80;pièce;4;GRANDES-PATURES
+LAI-RIZ;2 riz au lait;Produits laitiers;2.30;pièce;2;GRANDES-PATURES
+OEU-6;6 oeufs plein air;Oeufs;2.40;pièce;6;GRANDES-PATURES
+LGM-FLAGEOLET;Flageolets – 500g;Légumineuses;4.20;kg;0.5;MOULIN-BRIE
+LGM-LINGOT;Lingots – 500g;Légumineuses;4.20;kg;0.5;MOULIN-BRIE
+LGM-POIS-CASSE;Pois cassés – 500g;Légumineuses;3.50;kg;0.5;MOULIN-BRIE
+EPS-PATES;Pâtes Piment d’Espelette – 250g;Epicerie salée;4.80;kg;0.25;MOULIN-BRIE
+EPS-MOUTARDE;Moutarde de Meaux au poivre;Epicerie salée;5.50;pièce;1;DELICES-BRIARDS
+EPU-CONFITURE;Confiture de fraise;Epicerie sucrée;6.50;pièce;1;DELICES-BRIARDS
+EPU-CREPES-CONFITURE;Pack crêpes briardes + confiture;Epicerie sucrée;27.50;pièce;1;DELICES-BRIARDS
+EPU-CREPES-MIEL;Pack crêpes briardes + miel;Epicerie sucrée;28.50;pièce;1;DELICES-BRIARDS

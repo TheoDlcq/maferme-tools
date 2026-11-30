@@ -1,0 +1,129 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Modèle cible MaFerme Ops</title>
+<style>body{font-family:sans-serif;margin:20px}</style></head><body>
+<h1>Modèle de données cible — MaFerme Ops</h1>
+<p>Boutique WooCommerce (lecture seule) : Entreprise, Établissement, Salarié, Commande, Ligne, Produit, Producteur.<br>
+Base logistique maferme_ops (lecture/écriture) : Cycle, Composition panier, Livraison, Équipe, Membre, Remise.</p>
+<pre class="mermaid">erDiagram
+    ENTREPRISE ||--|{ ETABLISSEMENT : &quot;possède&quot;
+    ENTREPRISE ||--o{ SALARIE : &quot;emploie&quot;
+    ETABLISSEMENT ||--o{ SALARIE : &quot;rattache&quot;
+    SALARIE ||--o{ COMMANDE : &quot;passe&quot;
+    ETABLISSEMENT ||--o{ COMMANDE : &quot;est livrée à&quot;
+    COMMANDE ||--|{ LIGNE_COMMANDE : &quot;contient&quot;
+    PRODUIT ||--o{ LIGNE_COMMANDE : &quot;est commandé&quot;
+    PRODUIT ||--o{ PRODUIT : &quot;a pour formats&quot;
+    PRODUCTEUR ||--o{ PRODUIT : &quot;fournit&quot;
+
+    CYCLE ||--o{ LIVRAISON : &quot;planifie&quot;
+    ETABLISSEMENT ||--o{ LIVRAISON : &quot;reçoit&quot;
+    EQUIPE ||--o{ LIVRAISON : &quot;réceptionne&quot;
+    ETABLISSEMENT ||--o{ EQUIPE : &quot;dispose de&quot;
+    EQUIPE ||--|{ MEMBRE_EQUIPE : &quot;compte&quot;
+    LIVRAISON ||--|{ REMISE : &quot;contient&quot;
+    COMMANDE ||--o| REMISE : &quot;est remise&quot;
+    MEMBRE_EQUIPE ||--o{ REMISE : &quot;valide&quot;
+    MEMBRE_EQUIPE ||--o{ LIVRAISON : &quot;est assigné sur site&quot;
+    CYCLE ||--o{ COMPOSITION_PANIER : &quot;fixe&quot;
+    PRODUIT ||--o{ COMPOSITION_PANIER : &quot;panier / composant&quot;
+
+    ENTREPRISE {
+        bigint id PK &quot;wp_posts mfd_entreprise&quot;
+        string nom
+        string domaines_email
+    }
+    ETABLISSEMENT {
+        bigint id PK &quot;wp_posts mfd_etablissement&quot;
+        bigint entreprise_id FK &quot;post_parent&quot;
+        string nom
+        string adresse
+        string code_postal
+        string ville
+        string jour_livraison
+        string creneau
+        string instructions_acces
+    }
+    SALARIE {
+        bigint id PK &quot;wp_users&quot;
+        bigint entreprise_id FK &quot;usermeta _mfd_entreprise_id&quot;
+        bigint etablissement_id FK &quot;usermeta _mfd_etablissement_id&quot;
+        string nom
+        string email
+    }
+    COMMANDE {
+        bigint id PK &quot;wp_wc_orders&quot;
+        bigint salarie_id FK &quot;customer_id&quot;
+        bigint etablissement_id FK &quot;meta _mfd_etablissement_id&quot;
+        string statut
+        datetime date_creation
+        decimal total
+    }
+    LIGNE_COMMANDE {
+        bigint id PK &quot;woocommerce_order_items&quot;
+        bigint commande_id FK
+        bigint produit_id FK &quot;_product_id / _variation_id&quot;
+        decimal quantite &quot;_qty&quot;
+    }
+    PRODUIT {
+        bigint id PK &quot;wp_posts product / product_variation&quot;
+        bigint parent_id FK &quot;post_parent (format)&quot;
+        bigint producteur_id FK &quot;meta _mfd_producteur_id&quot;
+        string sku
+        string nom
+        string unite &quot;meta _mfd_unite&quot;
+        decimal quantite_unite &quot;meta _mfd_quantite&quot;
+    }
+    PRODUCTEUR {
+        bigint id PK &quot;wp_posts mfd_producteur&quot;
+        string nom
+        string email
+        string telephone
+    }
+    CYCLE {
+        int id PK &quot;maferme_ops&quot;
+        date date_livraison
+        datetime cloture
+        string statut
+    }
+    COMPOSITION_PANIER {
+        int id PK &quot;maferme_ops&quot;
+        string panier_sku
+        string composant_sku
+        int cycle_id FK &quot;vide = composition par défaut&quot;
+        decimal quantite
+    }
+    LIVRAISON {
+        int id PK &quot;maferme_ops&quot;
+        int cycle_id FK
+        bigint etablissement_id &quot;réf. WooCommerce&quot;
+        int equipe_id FK
+        string statut &quot;prévue / livrée / réceptionnée&quot;
+        datetime livree_le
+        datetime receptionnee_le
+        int receptionnee_par FK &quot;membre_equipe&quot;
+        int responsable_id FK &quot;membre assigné sur site&quot;
+    }
+    EQUIPE {
+        int id PK &quot;maferme_ops&quot;
+        bigint etablissement_id &quot;réf. WooCommerce, vide = toutes&quot;
+        string nom
+    }
+    MEMBRE_EQUIPE {
+        int id PK &quot;maferme_ops&quot;
+        int equipe_id FK
+        bigint user_id &quot;réf. salarié, facultatif&quot;
+        string nom
+        string telephone
+    }
+    REMISE {
+        int id PK &quot;maferme_ops&quot;
+        int livraison_id FK
+        bigint commande_id UK &quot;réf. WooCommerce&quot;
+        string statut &quot;à remettre / remise / non récupérée&quot;
+        datetime remise_le
+        int remise_par FK &quot;membre_equipe&quot;
+        string commentaire
+    }
+</pre>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true, er:{useMaxWidth:false}});</script>
+</body></html>
